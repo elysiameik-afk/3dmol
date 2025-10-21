@@ -1,4 +1,4 @@
-name: rag2mol
+name: newmol
 channels:
   - conda-forge
   - defaults

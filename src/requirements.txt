@@ -1,0 +1,18 @@
+# 注意：torch, torchvision, torchaudio, pyg, torch-cluster,
+# torch-scatter, rdkit 等已由 Conda 安装，此处必须移除！
+
+# 核心依赖
+fair-esm==2.0.0
+torchdrug==0.2.1
+vina==1.2.5
+transformers==4.39.3
+
+# 其他工具和库
+biopython==1.83
+easydict==1.9
+huggingface-hub==0.25.1
+
+lightning-utilities==0.11.7
+matplotlib==3.7.5
+scipy==1.10.1
+tqdm==4.66.5

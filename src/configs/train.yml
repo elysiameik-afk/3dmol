@@ -28,11 +28,11 @@ train:
   start_epoch: 165
   save: True
   seed: 2024
-  batch_size: 6   #change
+  batch_size: 2   #change
   num_workers: 6  
   pin_memory: True
   pos_noise_std: 0.1
-  val_step: 1000
+  val_step: 500
   optimizer:
     type: adam
     lr: 2.e-4
@@ -65,4 +65,4 @@ train:
 
 dataset:
   path: ../data/process_dataset/RAG/
-  split: ../data/process_dataset/split_by_name.pt
+  split: ../data/process_dataset/split_by_name_first_1002.pt 

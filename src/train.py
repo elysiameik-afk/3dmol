@@ -1,6 +1,6 @@
 # python train.py --config ./configs/train_res.yml --logdir logs
 import os
-gpu_id = '1'
+gpu_id = '0'
 print('gpu id: '+gpu_id)
 os.environ["CUDA_VISIBLE_DEVICES"] = gpu_id
 import shutil
@@ -163,7 +163,7 @@ def load(checkpoint, load_optimizer=True, load_scheduler=True):
                         opt_state[k] = v.cuda(args.device)
     return state['best_loss']
 
-def train(verbose=1, num_epoches = 300):
+def train(verbose=1, num_epoches = 100):
     val_losses = []
     start_epoch = 0
     best_loss = 1000
@@ -190,7 +190,9 @@ def train(verbose=1, num_epoches = 300):
             loss.backward()
             optimizer.step()
             batch_losses.append(loss.item())
-            if (epoch==0 and batch_cnt <= 10):
+            # if (epoch==0 and batch_cnt <= 10):
+            # if True: 
+            if batch_cnt % 100 == 0:
                 logger.info('Training Epoch %d | Step %d | Loss %.6f | Loss(Fron) %.6f | Loss(Pos) %.6f | Loss(Cls) %.6f | Loss(Edge) %.6f | Loss(Real) %.6f | Loss(Fake) %.6f | Loss(Surf) %.6f  ' % (
                         epoch+start_epoch, batch_cnt, loss.item(), loss_frontier.item(), loss_pos.item(), loss_cls.item(), loss_edge.item(), loss_real.item(), loss_fake.item(), loss_surf.item()
                         ))

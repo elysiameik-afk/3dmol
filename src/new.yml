@@ -1,0 +1,29 @@
+name: mymol
+channels:
+  - pytorch
+  - nvidia
+  - pyg
+  - conda-forge
+  - defaults
+
+dependencies:
+  # 1. 基础环境 (修正了Python版本以兼容PyTorch GPU版)
+  - python=3.9
+
+  # 2. PyTorch 全家桶 (指定了精确的版本和CUDA)
+  - pytorch==2.2.2
+  - torchvision==0.17.2
+  - torchaudio==2.2.2
+  - pytorch-cuda=12.1
+
+  # 3. PyG 全家桶 (pyg元数据包会自动处理torch-cluster等)
+  - pyg
+
+  # 4. 其他需要Conda管理的复杂包
+  - rdkit
+  - biopython
+  - scikit-learn
+  - pandas
+  - pyyaml
+  - easydict
+  - numpy
